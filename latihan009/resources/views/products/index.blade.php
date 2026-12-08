@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Daftar Produk</title>
-    
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Daftar Produk')
+
+@section('content')
     <h1>Daftar Produk</h1>
     <a href="{{ route('products.create') }}">+ Tambah Produk</a>
 
@@ -15,7 +13,6 @@
     <table border="1" cellpadding="8">
         <thead>
             <tr>
-                <th>Kode</th>
                 <th>Nama</th>
                 <th>Harga</th>
                 <th>Stok</th>
@@ -25,7 +22,6 @@
         <tbody>
             @foreach($products as $product)
             <tr>
-                <td>{{ $product->id }}</td>
                 <td>{{ $product->name }}</td>
                 <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                 <td>{{ $product->stock }}</td>
@@ -43,5 +39,4 @@
     </table>
 
     {{ $products->links() }}
-</body>
-</html>
+@endsection

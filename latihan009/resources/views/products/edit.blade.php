@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head><title>Edit Produk</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Edit Produk')
+
+@section('content')
     <h1>Edit Produk</h1>
     <form action="{{ route('products.update', $product) }}" method="POST">
         @csrf
@@ -12,5 +13,4 @@
         <p><input type="number" name="stock" value="{{ old('stock', $product->stock) }}" required></p>
         <button type="submit">Update</button>
     </form>
-</body>
-</html>
+@endsection

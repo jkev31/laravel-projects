@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head><title>Daftar Karyawan</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Daftar Karyawan')
+
+@section('content')
     <h1>Daftar Karyawan</h1>
     <a href="{{ route('employees.create') }}">+ Tambah Karyawan</a>
 
@@ -12,7 +13,6 @@
     <table border="1" cellpadding="8">
         <thead>
             <tr>
-                <th>Kode</th>
                 <th>Nama</th>
                 <th>Alamat</th>
                 <th>Telp</th>
@@ -23,7 +23,6 @@
         <tbody>
             @foreach($employees as $employee)
             <tr>
-                <td>{{ $employee->id }}</td>
                 <td>{{ $employee->nama }}</td>
                 <td>{{ $employee->alamat ?? '-' }}</td>
                 <td>{{ $employee->telp }}</td>
@@ -42,5 +41,4 @@
     </table>
 
     {{ $employees->links() }}
-</body>
-</html>
+@endsection

@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head><title>Tambah Produk</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Tambah Produk')
+
+@section('content')
     <h1>Tambah Produk</h1>
     <form action="{{ route('products.store') }}" method="POST">
         @csrf
@@ -11,5 +12,4 @@
         <p><input type="number" name="stock" placeholder="Stok" value="{{ old('stock', 0) }}" required></p>
         <button type="submit">Simpan</button>
     </form>
-</body>
-</html>
+@endsection
