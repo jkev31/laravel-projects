@@ -36,12 +36,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Produk contoh
-        Product::create(['name' => 'Beras 5 Kg', 'description' => 'Beras premium', 'price' => 65000, 'stock' => 50]);
-        Product::create(['name' => 'Minyak Goreng 2 L', 'description' => 'Minyak sawit', 'price' => 38000, 'stock' => 40]);
-        Product::create(['name' => 'Gula Pasir 1 Kg', 'description' => 'Gula putih', 'price' => 17000, 'stock' => 60]);
-
+        Product::factory(10)->create();
+        
         // Karyawan contoh
-        Employee::create(['nama' => 'Budi Santoso', 'alamat' => 'Surabaya', 'telp' => '081234567890', 'jabatan' => 'Kasir']);
-        Employee::create(['nama' => 'Siti Aminah', 'alamat' => 'Sidoarjo', 'telp' => '081298765432', 'jabatan' => 'Gudang']);
+        Employee::factory(10)->create();
     }
 }
