@@ -14,9 +14,7 @@ class ProductController extends Controller
         $query = DB::table('products');
 
         // Menangkap Query Parameter: /api/products?category=electronics
-        if ($request->has('category')) {
-            $query->where('category', $request->query('category'));
-        }
+        
 
         $products = $query->get();
 
@@ -61,7 +59,7 @@ class ProductController extends Controller
         // Insert ke database dan ambil ID barunya
         $newId = DB::table('products')->insertGetId([
             'name'       => $request->input('name'),
-            'category'   => $request->input('category', 'uncategorized'),
+            'description' => $request->input('description'),
             'price'      => $request->input('price'),
             'stock'      => $request->input('stock', 0),
             'created_at' => now(),
@@ -100,7 +98,7 @@ class ProductController extends Controller
 
         DB::table('products')->where('id', $id)->update([
             'name'       => $request->input('name'),
-            'category'   => $request->input('category', 'uncategorized'),
+            'description' => $request->input('description'),
             'price'      => $request->input('price'),
             'stock'      => $request->input('stock', 0),
             'updated_at' => now(),
@@ -128,10 +126,10 @@ class ProductController extends Controller
 
         // Kumpulkan hanya field yang dikirimkan di request
         $updateFields = [];
-        if ($request->has('name'))     $updateFields['name']     = $request->input('name');
-        if ($request->has('category')) $updateFields['category'] = $request->input('category');
-        if ($request->has('price'))    $updateFields['price']    = $request->input('price');
-        if ($request->has('stock'))    $updateFields['stock']    = $request->input('stock');
+        if ($request->has('name'))        $updateFields['name']        = $request->input('name');
+        if ($request->has('description')) $updateFields['description'] = $request->input('description');
+        if ($request->has('price'))       $updateFields['price']       = $request->input('price');
+        if ($request->has('stock'))       $updateFields['stock']       = $request->input('stock');
 
         if (!empty($updateFields)) {
             $updateFields['updated_at'] = now();
