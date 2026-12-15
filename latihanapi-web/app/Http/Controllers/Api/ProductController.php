@@ -161,5 +161,21 @@ class ProductController extends Controller
         return response()->noContent(); // Status Code 204 No Content
     }
 
+    public function update(Request $request, string $id)
+    {
+        if ($request->isMethod('put')) {
+            return $this->updatePut($request, $id);
+        }
+
+        if ($request->isMethod('patch')) {
+            return $this->updatePatch($request, $id);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Method tidak didukung'
+        ], 405);
+    }
+
     
 }
